@@ -4,6 +4,11 @@
   "private": true,
   "description": "Open-source habit tracker you connect to your AI assistant. Installable web app with Supabase storage, Vercel hosting, an MCP server and a simple API.",
   "license": "MIT",
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node test/smoke.js" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "test": "node test/smoke.js && node test/setup.test.js"
+  }
 }

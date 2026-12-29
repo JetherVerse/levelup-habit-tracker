@@ -16,15 +16,64 @@ LevelUp is a habit tracker you host yourself and connect to your AI assistant. I
 
 Try the demo with sample data: deploy it, then open `/?demo=1`. Nothing is saved in demo mode.
 
+## Quick start (about 10 minutes)
+
+You need a free [Supabase](https://supabase.com) account, a free [Vercel](https://vercel.com) account and Node 20 or newer.
+
+1. Create a new Supabase project. Open **Project Settings > API** and keep the project URL and publishable key handy.
+2. Click **Use this template** on GitHub, then run one command with your copy's address:
+
+```bash
+git clone https://github.com/YOUR-NAME/levelup-habit-tracker.git && cd levelup-habit-tracker && npm run setup -- --deploy
+```
+
+The script asks for your Supabase URL and key, your name, day 1 and your time zone. Then it:
+
+- writes `config.js` for you
+- sets up the database, or writes `supabase/setup-ready.sql` for you to paste into the Supabase SQL Editor
+- checks the database is ready
+- deploys to Vercel (leave out `--deploy` to do this yourself)
+- prints your one-time setup code
+
+3. Open your Vercel URL, enter the setup code, pick a passphrase, and install it on your phone.
+
+Want the database step done for you too? Create a personal access token at [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens) and put it in the environment for that one run:
+
+```bash
+SUPABASE_ACCESS_TOKEN=sbp_... npm run setup -- --deploy
+```
+
+The script never saves the token. Run `npm run setup -- --help` for every option.
+
+### Let your AI assistant set it up
+
+If your assistant can run commands in a terminal (Claude Code, Codex, Cursor and similar), paste this:
+
+> Set up the LevelUp habit tracker from https://github.com/YOUR-NAME/levelup-habit-tracker. Clone it and run `npm run setup -- --yes --deploy` with my Supabase URL `...`, publishable key `...`, name `...`, start date `...` and time zone `...`. Follow the database step it prints, then give me the app URL and my setup code.
+
+The script refuses secret and service role keys, so a wrong paste can't end up in your public config.
+
+## Connect your assistant (2 minutes)
+
+1. In the app, open **Me**, create an assistant key, name it, and copy it. It's shown once.
+2. Add your assistant:
+   - **Claude, Cursor or another MCP client:** add a remote MCP server at `https://YOUR-APP.vercel.app/api/mcp` with the header `Authorization: Bearer lvlk_...`
+   - **ChatGPT custom GPT, Grok, Telegram or WhatsApp bots, Shortcuts:** call the REST API at `https://YOUR-APP.vercel.app/api/v1/...` with the same header
+3. Talk to it: "I drank my water and read 15 pages", "How's my month going?" or "What's left today?"
+
+Keys can log habits and read progress. They can't sign in to the app or make other keys, and you can revoke them on the Me tab. The full tool and endpoint list is in [Connect your AI assistant](#connect-your-ai-assistant) below.
+
 ## What you need
 
 - A free [Supabase](https://supabase.com) account
 - A free [Vercel](https://vercel.com) account
-- About 15 minutes
+- About 15 minutes for the manual steps, or 10 with `npm run setup`
 
-No build step and no npm install. The app is plain HTML, CSS and JavaScript. The assistant endpoints are two small Vercel functions with no dependencies.
+No build step and no npm install. The app is plain HTML, CSS and JavaScript. The assistant endpoints are two small Vercel functions with no dependencies. The setup script uses only what ships with Node.
 
-## Setup
+## Manual setup
+
+The steps below do by hand what `npm run setup` does for you.
 
 ### 1. Get the code
 
@@ -158,7 +207,9 @@ supabase/schema.sql              Tables, locks and the functions the app calls
 api/mcp.js                       MCP server for assistants
 api/v1.js                        REST API for bots
 lib/core.js                      Shared logic for both endpoints
-test/smoke.js                    Offline test for the endpoints (npm test)
+scripts/setup.js                 One-command setup (npm run setup)
+test/smoke.js                    Offline test for the endpoints
+test/setup.test.js               Offline test for the setup script
 ```
 
 Privacy model:
@@ -177,7 +228,7 @@ Free Supabase projects pause after about a week with no activity. Daily use keep
 npm test
 ```
 
-This checks the MCP and REST endpoints against an in-memory fake of the database. It needs Node 20 or newer and no network.
+This checks the MCP and REST endpoints and the setup script against an in-memory fake of Supabase. It needs Node 20 or newer and no network.
 
 ## Contributing
 
