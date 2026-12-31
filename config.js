@@ -13,7 +13,7 @@ const LEVELUP_CONFIG = {
   timeZone: "UTC",            // IANA zone used by assistants, e.g. "Europe/London" or "America/New_York"
 
   // 3. Daily habits, 1 point each. Keep ids stable once you start, because they are saved in the database.
-  //    icon: one of droplet, moon, sparkle, dumbbell, stretch, book, pen, message, shield, leaf, phone, heart, walk
+  //    icon: one of droplet, moon, bed, sparkle, shower, dumbbell, stretch, walk, book, pen, journal, message, shield, leaf, phone, heart, sun, star, zap
   //    days: weekdays the habit is scheduled (0 Sun ... 6 Sat). Leave out for every day.
   //    offDesc / offIcon: what counts on the other days, such as a rest day.
   habits: [
@@ -79,4 +79,4 @@ const LEVELUP_CONFIG = {
 };
 
 if (typeof module !== "undefined" && module.exports) module.exports = LEVELUP_CONFIG;
-else window.LEVELUP_CONFIG = LEVELUP_CONFIG;
+else (typeof self !== "undefined" ? self : window).LEVELUP_CONFIG = LEVELUP_CONFIG; // page and service worker

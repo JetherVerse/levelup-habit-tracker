@@ -5,12 +5,12 @@ Build a better version of yourself, one day at a time.
 LevelUp is a habit tracker you host yourself and connect to your AI assistant. It installs on your phone like an app, keeps your data in your own Supabase project, and gives assistants such as Claude, ChatGPT, Grok or your own bot a safe way to log habits and read your progress.
 
 - **Daily habits:** tick them off in one tap. One point per habit per day.
-- **Streaks and badges:** at 7, 21, 30, 90, 180 and 365 days.
+- **Streaks and badges:** 36 drawn badges with earned and locked states, for streaks at 7, 21, 30, 90, 180 and 365 days, workouts, perfect days and medals.
 - **Monthly medals:** Bronze, Silver and Gold by points, plus a monthly reward you set yourself.
-- **Year targets:** progress bars with an on-pace check, counters (books, posts, anything) and dated milestones.
+- **Goals:** year targets with an on-pace check, counters (books, posts, anything) and dated milestones. Add, edit or delete your own goals in the app, set deadlines and edit each quarter's focus.
 - **Week view and year heatmap:** fix a missed day from the week grid.
 - **Daily check-in:** sleep, pages read, mood, today's win and notes.
-- **Installable web app:** works offline and syncs when you reconnect. Light theme by default, dark theme included.
+- **Installable web app:** works offline, saves changes on the device and syncs them when you reconnect, with a sync status in the header. Light theme by default, dark theme included. Bottom tabs on phones, a sidebar on desktop.
 - **Private by design:** every table is locked. Data opens only with your passphrase or an assistant key you create and can revoke.
 - **Assistant access:** an MCP server and a simple REST API.
 
@@ -113,7 +113,7 @@ The publishable key is meant to be public. The tables refuse it, and every read 
 
 In the same file, replace the example habits, targets, counters, milestones, quarter themes and monthly challenges with your own. The comments explain each field. Keep habit ids the same once you start, because ticks are saved by id.
 
-Line icons you can use for habits: `droplet`, `moon`, `sparkle`, `dumbbell`, `stretch`, `book`, `pen`, `message`, `shield`, `leaf`, `phone`, `heart`, `walk`.
+Line icons you can use for habits: `droplet`, `moon`, `bed`, `sparkle`, `shower`, `dumbbell`, `stretch`, `walk`, `book`, `pen`, `journal`, `message`, `shield`, `leaf`, `phone`, `heart`, `sun`, `star`, `zap`. They come from [Lucide](https://lucide.dev) (ISC license) and ship inside the app, so they work offline.
 
 ### 4. Deploy to Vercel
 
@@ -196,13 +196,18 @@ If your assistant runs scheduled jobs and has a Supabase connection of its own, 
 - `lvl.day_meta(day, sleep_hours, mood, pages_read, challenge_done, win, note)`
 - `lvl.target_events(target_key, day, amount, label)`
 - `lvl.milestones(key, done_at)` and `lvl.rewards(month, reward, claimed_at)`
+- `lvl.settings(key, value)`: goals you add in the app (`custom_goals`), targets and deadlines you change (`goal_overrides`) and quarter themes (`quarter_focus`). Custom goals log to `target_events` and `milestones` with keys that start with `c_`.
 
 ## How it works
 
 ```
-index.html, styles.css, app.js   The app (vanilla JS, no build)
+index.html, styles.css           The app shell and design tokens (no build)
+js/app.js                        The app: Today, Week, Goals and Me
+js/store.js                      Offline storage (IndexedDB) and the sync queue
+js/brand.js, js/icons.js         Logo, app icon, badges and icons
 config.js                        Your habits, targets and Supabase settings
-sw.js, manifest.webmanifest      Offline support and install
+sw.js, manifest.webmanifest      Offline support, background sync and install
+offline.html                     Shown when a page is not cached yet
 supabase/schema.sql              Tables, locks and the functions the app calls
 api/mcp.js                       MCP server for assistants
 api/v1.js                        REST API for bots

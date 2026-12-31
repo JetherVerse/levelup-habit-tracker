@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F8FA">
-<meta name="description" content="Build a better version of yourself, one day at a time.">
+<meta name="description" content="Build a better you, one day at a time.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LevelUp">
@@ -26,17 +26,23 @@
 </script>
 </head>
 <body>
+<a class="sr" href="#main">Skip to content</a>
 <div class="app" id="app">
-  <div class="splash"><div class="mark"></div><p class="muted">Loading…</p></div>
+  <div class="splash"><svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#635BDB"/><g transform="translate(10 10) scale(1.1667)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5l7-7"/><path d="M14 3h6v6"/></g></svg><p class="muted">Loading</p></div>
 </div>
-<nav class="tabbar hidden" id="tabs" aria-label="Main">
-  <button data-tab="today" class="on"><span class="ico" data-i="calendar"></span><span>Today</span></button>
-  <button data-tab="week"><span class="ico" data-i="grid"></span><span>Week</span></button>
-  <button data-tab="goals"><span class="ico" data-i="target"></span><span>Goals</span></button>
-  <button data-tab="me"><span class="ico" data-i="user"></span><span>Me</span></button>
+<nav class="tabbar" id="tabs" aria-label="Main">
+  <div class="nav-logo"><span data-logo></span>LevelUp</div>
+  <button data-tab="today" class="on"><span data-ic="house"></span><span>Today</span></button>
+  <button data-tab="week"><span data-ic="calendarDays"></span><span>Week</span></button>
+  <button data-tab="goals"><span data-ic="target"></span><span>Goals</span></button>
+  <button data-tab="me"><span data-ic="userRound"></span><span>Me</span></button>
+  <p class="nav-foot">Build a better you, one day at a time.</p>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/config.js"></script>
-<script src="/app.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/brand.js"></script>
+<script src="/js/store.js"></script>
+<script src="/js/app.js"></script>
 </body>
 </html>
